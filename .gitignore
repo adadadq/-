@@ -1,0 +1,11 @@
+.superpowers/
+node_modules/
+dist/
+.codex_tmp/
+.wrangler/
+.DS_Store
+.env
+.env.cloudflare
+apps/api/data/
+*.xlsx
+*赛事包.json

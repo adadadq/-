@@ -1,0 +1,19 @@
+name = "tennis-class-score-api"
+main = "workers/api-worker.ts"
+compatibility_date = "2026-06-24"
+compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
+workers_dev = true
+
+[[routes]]
+pattern = "api.tennisclassscore.com"
+custom_domain = true
+
+[[kv_namespaces]]
+binding = "TENNIS_DATA"
+id = "2a155a0d616942deb5bc838e76b43e32"
+
+[vars]
+TENNIS_API_RUNTIME = "worker"
+ADMIN_USERNAME = "teacher"
+CORS_ORIGINS = "https://tennisclassscore.com,https://www.tennisclassscore.com,https://tennis-class-score.pages.dev,http://localhost:5280,http://127.0.0.1:5280"
+API_JSON_LIMIT = "10mb"

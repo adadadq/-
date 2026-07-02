@@ -1,0 +1,26 @@
+{
+  "name": "tennis-scoring-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev -w @tennis-score/api\" \"npm run dev -w @tennis-score/web\"",
+    "dev:api": "npm run dev -w @tennis-score/api",
+    "dev:web": "npm run dev -w @tennis-score/web",
+    "build": "npm run build -w @tennis-score/shared && npm run build -w @tennis-score/api && npm run build -w @tennis-score/web",
+    "build:web": "npm run build -w @tennis-score/shared && npm run build -w @tennis-score/web",
+    "deploy:cloudflare:api": "wrangler deploy --config wrangler.api.toml",
+    "deploy:cloudflare:web": "VITE_API_BASE_URL=https://api.tennisclassscore.com npm run build:web && wrangler pages deploy apps/web/dist --project-name tennis-class-score --commit-dirty=true",
+    "deploy:cloudflare": "npm run deploy:cloudflare:api && npm run deploy:cloudflare:web",
+    "typecheck": "npm run typecheck -w @tennis-score/shared && npm run typecheck -w @tennis-score/api && npm run typecheck -w @tennis-score/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.104.0"
+  }
+}
